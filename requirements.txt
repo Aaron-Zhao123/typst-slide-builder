@@ -1,0 +1,9 @@
+# Only required for the `image` command (gpt-image-2 generation).
+# Everything else (init/ingest/preview/pdf) is pure Python stdlib.
+openai>=1.40.0
+
+# Optional ingest helpers — install if you want PPTX/PDF text extraction
+# without external CLI tools. The CLI works without these (degrades to
+# rendered-image-only or external poppler/libreoffice).
+# python-pptx>=0.6.23
+# pypdf>=4.0.0

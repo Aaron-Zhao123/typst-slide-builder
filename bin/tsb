@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Thin shim that runs the bundled tsb_cli package with the plugin root on PYTHONPATH.
+# Works whether invoked as ${CLAUDE_PLUGIN_ROOT}/bin/tsb or directly from a clone.
+set -euo pipefail
+
+# Resolve the plugin root: prefer the env var Claude Code sets, else derive from
+# this script's location (PLUGIN_ROOT/bin/tsb).
+if [[ -n "${CLAUDE_PLUGIN_ROOT:-}" ]]; then
+  ROOT="$CLAUDE_PLUGIN_ROOT"
+else
+  SOURCE="${BASH_SOURCE[0]}"
+  while [[ -h "$SOURCE" ]]; do
+    DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+  done
+  ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
+fi
+
+export CLAUDE_PLUGIN_ROOT="$ROOT"
+PYTHON="${TSB_PYTHON:-python3}"
+exec env PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON" -m tsb_cli "$@"

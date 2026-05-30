@@ -1,0 +1,6 @@
+{
+  "marketplace": { "name": "tsb-dev", "owner": { "name": "Aaron Zhao" } },
+  "plugins": [
+    { "name": "typst-slide-builder", "source": { "type": "relative-path", "path": "." } }
+  ]
+}

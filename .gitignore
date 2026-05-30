@@ -1,0 +1,16 @@
+# Generated per-project workspace (created by `tsb init` — not plugin source).
+# The plugin source for the deck/theme lives in assets/.
+/slides/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# OMC
+.omc/

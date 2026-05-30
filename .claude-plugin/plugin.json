@@ -1,0 +1,7 @@
+{
+  "name": "typst-slide-builder",
+  "description": "Convert LaTeX, PDF, PowerPoint, and images into polished editable Typst slides — live Chrome preview loop, gpt-image-2 + CeTZ/Fletcher diagrams, PDF on confirm.",
+  "version": "0.1.0",
+  "author": { "name": "Aaron Zhao" },
+  "license": "MIT"
+}
